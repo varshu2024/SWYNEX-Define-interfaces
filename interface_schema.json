@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SimulatedSensorSample",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "sample_id",
+    "timestamp",
+    "sensor",
+    "value",
+    "threshold",
+    "status"
+  ],
+  "properties": {
+    "sample_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Unique within batch; preserve as text."
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sensor": {
+      "type": "string",
+      "enum": [
+        "voltage",
+        "current",
+        "temperature"
+      ]
+    },
+    "value": {
+      "type": "number",
+      "description": "Finite reading; assumed V, A or degC by sensor."
+    },
+    "threshold": {
+      "type": "number",
+      "description": "Finite threshold in same unit as value."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "open",
+        "pending",
+        "closed"
+      ]
+    }
+  }
+}

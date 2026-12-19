@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,Accept all 24 records; six required fields and declared enums valid,ACCEPT: 24 record(s) satisfy the interface contract,PASS,"24 rows validated; no missing fields, duplicate IDs, invalid timestamps, enums or non-finite numbers."
+T02,Missing or empty input,Reject empty input with explicit error,REJECT: input contains no records,PASS,Validator raised ValueError; no default rows or values inserted.
+T03,Constraint violation,Reject unsupported sensor value 'humidity',REJECT: row 2: unsupported sensor 'humidity',PASS,Synthetic row SYNTH-INVALID-01 rejected at sensor enumeration check.
